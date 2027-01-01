@@ -23,16 +23,9 @@ A digital clock with a heart-shaped LED display, built around the PIC16F887 micr
 | 4 x 2N2222 | Switch the 7-segment digits |
 | DC jack | **5 V only, centre positive. There is no regulator on the board.** |
 
-The repository holds two KiCad versions of the board:
+The board is 100 x 100 mm with 12 heart LEDs. Its KiCad project is in [`HeartbeatClock_100x100`](HeartbeatClock_100x100), and the `fab` folder holds the BOM, schematic PDF and a Gerber zip ready for ordering.
 
-| Folder | Heart LEDs | Notes |
-|---|---|---|
-| [`HeartbeatClock_100x100`](HeartbeatClock_100x100) | 12 | 100 x 100 mm, the version shown in the photos |
-| [`HeartbeatClock_KiCad`](HeartbeatClock_KiCad) | 16 | Larger board |
-
-Each `fab` folder contains the BOM, schematic PDF, Gerber files and 3D renders.
-
-The firmware is written for 16 LEDs. On the 12-LED board everything works, but the chase effect has a short gap where the four missing LEDs would be.
+The firmware drives 16 LED outputs and the board uses 12 of them, so the chase effect has a short gap.
 
 ### Pin map
 
@@ -62,8 +55,6 @@ Use the ready-made [`heartbeat_clock_v5.hex`](heartbeat_clock_v5.hex), or open t
 2. Select PIC16F887, load the hex file, then write and verify.
 3. Disconnect the programmer before powering the board from the DC jack.
 
-## Testing a new board
-
-[`board_test/board_test.hex`](board_test) checks the board without the OLED or RTC fitted. The heart LEDs should blink every 0.5 s while the 7-segment display alternates between `8.8.8.8.` and `C1d1`. `C0` or `d0` means the SCL or SDA line is stuck low.
+## Assembled board
 
 ![Assembled board](images/board_assembled.jpg)
