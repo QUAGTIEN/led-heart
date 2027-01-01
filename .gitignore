@@ -1,0 +1,21 @@
+# MPLAB X build output and machine-specific files
+build/
+dist/
+nbproject/private/
+nbproject/Makefile-*
+nbproject/Package-*
+
+# KiCad local state, backups and autorouter working files
+.history/
+.mcp-backups/
+route/
+*.kicad_prl
+*.lck
+*-backups/
+fp-info-cache
+*_drc_violations.json
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
